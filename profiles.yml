@@ -1,0 +1,7 @@
+healthcare_fde:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "warehouse.duckdb"   # -> ./warehouse.duckdb when run from project root
+      threads: 4

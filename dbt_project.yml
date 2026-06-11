@@ -1,0 +1,16 @@
+name: 'healthcare_fde'
+version: '1.0.0'
+config-version: 2
+profile: 'healthcare_fde'
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  data_path: "data"
+
+models:
+  healthcare_fde:
+    staging:
+      +materialized: table
