@@ -107,7 +107,7 @@ At the stated growth from ~10M to ~500M records, full-table scans, all-`VARCHAR`
 | Data-quality detection | 29 validated checks across completeness, uniqueness, referential integrity, and business rules, emitted as issue tables + a report | Implemented |
 | Quarantine | Unkeyable/unusable rows isolated with reason codes — nothing is silently lost | Implemented |
 | Marts | `dim_patient`, `dim_encounter`, `fact_claim` with deterministic de-duplication, quality flags, and `UNKNOWN` members so facts reconcile to source counts | Implemented |
-| AI readiness | `patient_context` + `retrieval_documents` rebuilt from clean marts with real metadata | In progress |
+| AI readiness | `patient_context` + `retrieval_documents` rebuilt from clean marts with real metadata | Implemented |
 | Scale & observability | Partitioning, incremental processing, monitoring | See `SCALABILITY_REVIEW.md` |
 
 **Guiding principle throughout:** report and flag dirty data, never silently drop it, and make every curated table reconcile back to the source counts — directly addressing the "numbers don't match / counts fluctuate" symptoms at their root.

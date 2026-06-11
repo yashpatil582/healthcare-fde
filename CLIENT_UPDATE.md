@@ -45,7 +45,9 @@ We rebuilt the data pipeline around one principle: **never silently lose a recor
 - **Trustworthy reporting tables.** Clean, shared patient / visit / claim tables that every dashboard can use — so counts stop fluctuating and finally match the source.
 - **Nothing dropped, everything visible.** Records that can't be used (e.g., missing a patient ID) are set aside in a clearly labeled holding area with the reason, rather than disappearing. Quality issues like the claim-visit mismatch and negative amounts are *flagged*, not hidden, so they're auditable.
 - **AI data rebuilt from the clean tables.** We replaced the empty document set with accurate, well-described patient information, so the AI tool finally has something reliable to work from.
-- **Faster, more predictable processing.** Removing the duplication that caused the slowdown brings nightly runtimes back under control.
+- **Faster, more predictable processing.** Removing the duplication that was driving the extra work, together with consistent up-front checks, should bring nightly runtimes back under control as the pipeline is deployed at full scale.
+
+
 
 ---
 
