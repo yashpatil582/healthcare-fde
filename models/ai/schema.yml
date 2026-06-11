@@ -1,0 +1,68 @@
+version: 2
+
+# Non-failing tests (severity: warn), mirroring models/marts/schema.yml. These lock the 4951
+# real-patient grain and the RAG document contract for the AI / retrieval layer.
+
+models:
+  - name: patient_context
+    description: >
+      One row per REAL patient (grain patient_id; excludes the synthetic 'UNKNOWN' member) => 4951 rows.
+      Combines dim_patient demographics with encounter and claim aggregates plus a generated
+      natural-language summary for embedding. Grounded substrate for the RAG retrieval layer.
+    columns:
+      - name: patient_id
+        description: Primary key. FK to dim_patient (real members only; 'UNKNOWN' excluded).
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_id
+              config:
+                severity: warn
+      - name: summary
+        description: Deterministic natural-language summary string (the text to embed).
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+  - name: retrieval_documents
+    description: >
+      RAG-ready documents derived 1:1 from patient_context, one per patient (4951 rows). Fixes the
+      source ai_documents' identical-content + empty-metadata defects: unique per-patient content and a
+      populated JSON metadata struct (patient_id, encounter_count, date_range, specialties, claim_count,
+      total_amount, has_dq_flags, source).
+    columns:
+      - name: doc_id
+        description: Primary key ('doc_' || patient_id).
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: patient_id
+        description: FK to dim_patient.
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_id
+              config:
+                severity: warn
+      - name: content
+        description: The natural-language document text to embed.
+        tests:
+          - not_null:
+              config:
+                severity: warn
