@@ -5,7 +5,6 @@ services:
   pipeline:
     build: .
     image: healthcare-fde-pipeline
-    container_name: healthcare-fde-pipeline
     # Batch job: run once and exit. Never auto-restart.
     restart: "no"
     volumes:

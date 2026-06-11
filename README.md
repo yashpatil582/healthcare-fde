@@ -41,7 +41,7 @@ models:
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph SRC["CSV sources (./data)"]
         P[patients.csv]
         E[encounters.csv]
