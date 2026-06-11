@@ -14,3 +14,5 @@ models:
   healthcare_fde:
     staging:
       +materialized: table
+    dq:
+      +materialized: view
