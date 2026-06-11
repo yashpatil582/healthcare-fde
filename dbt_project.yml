@@ -16,3 +16,7 @@ models:
       +materialized: table
     dq:
       +materialized: view
+    quarantine:
+      +materialized: table
+    marts:
+      +materialized: table

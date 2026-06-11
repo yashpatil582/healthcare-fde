@@ -1,0 +1,78 @@
+version: 2
+
+# Non-failing tests (severity: warn) on mart PKs + guaranteed relationships only.
+# Every fact FK is remapped to an 'UNKNOWN' dim member when broken, so the relationship
+# tests are guaranteed to hold and never drop/exclude a row.
+
+models:
+  - name: dim_patient
+    description: >
+      One row per real patient_id plus a synthetic 'UNKNOWN' member. Blank ids quarantined,
+      exact-row duplicates collapsed, future DOBs kept and flagged (dob nulled).
+    columns:
+      - name: patient_id
+        description: Primary key. 'UNKNOWN' is the synthetic catch-all member.
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: dim_encounter
+    description: >
+      One row per encounter_id plus an 'UNKNOWN' member. Deduped via MAX(patient_id);
+      orphan patient_ids remapped to the 'UNKNOWN' patient member and flagged.
+    columns:
+      - name: encounter_id
+        description: Primary key. 'UNKNOWN' is the synthetic catch-all member.
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: patient_id
+        description: FK to dim_patient (orphans remapped to 'UNKNOWN').
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_id
+              config:
+                severity: warn
+
+  - name: fact_claim
+    description: >
+      Grain = claim_id, all 25,000 rows preserved. The claim's own patient_id is canonical;
+      mismatch, negative amount, and broken encounter FK are flagged/remapped, never dropped.
+    columns:
+      - name: claim_id
+        description: Primary key.
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: patient_id
+        description: FK to dim_patient (claim's own patient_id, always valid).
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_id
+              config:
+                severity: warn
+      - name: encounter_id
+        description: FK to dim_encounter (broken FKs remapped to 'UNKNOWN').
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_encounter')
+                field: encounter_id
+              config:
+                severity: warn
