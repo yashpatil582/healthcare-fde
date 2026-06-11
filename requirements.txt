@@ -1,0 +1,8 @@
+# Healthcare FDE pipeline — minimal runtime dependencies.
+# Pinned to the versions proven to work in local development so the
+# Docker build is cleanly reproducible.
+#
+# dbt-duckdb installs a compatible dbt-core (1.11.x) transitively.
+dbt-duckdb==1.10.1
+duckdb==1.5.3
+pandas==3.0.3

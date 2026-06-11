@@ -1,0 +1,16 @@
+# Keep the build context (and image) clean and small.
+# Local virtualenv — deps are installed from requirements.txt instead.
+.venv
+# dbt build artifacts — regenerated inside the container.
+target
+logs
+# DuckDB warehouse — rebuilt fresh on every run (reproducible by design).
+warehouse.duckdb
+*.duckdb
+# VCS / OS / Python / dbt cruft.
+.git
+.gitignore
+.DS_Store
+__pycache__
+*.pyc
+.user.yml

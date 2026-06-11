@@ -1,0 +1,21 @@
+# One service runs the entire dbt + DuckDB pipeline end-to-end.
+# `docker compose up --build` builds the image and executes the pipeline;
+# the container runs to completion and exits (it is a batch job, not a server).
+services:
+  pipeline:
+    build: .
+    image: healthcare-fde-pipeline
+    container_name: healthcare-fde-pipeline
+    # Batch job: run once and exit. Never auto-restart.
+    restart: "no"
+    volumes:
+      # Generated DATA_QUALITY_REPORT.md is written here and stays visible
+      # on the host after the container exits.
+      - ./reports:/app/reports
+      # Source CSVs, available read-only. They are also baked into the image,
+      # so the container stays self-contained; this mount keeps it in sync
+      # with the host data and guards against accidental writes.
+      - ./data:/app/data:ro
+    # The DuckDB warehouse (/app/warehouse.duckdb) is intentionally NOT mounted:
+    # it is rebuilt fresh from the immutable CSVs on every run and discarded on
+    # exit — deterministic and free of stale state ("cleanly reproducible").

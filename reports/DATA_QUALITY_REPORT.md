@@ -1,6 +1,6 @@
 # Data Quality Report
 
-_Generated: 2026-06-10 18:49:16_
+_Generated: 2026-06-11 06:17:38_
 
 This report is produced by the dbt `dq_*` models. The pipeline **does not drop or fail on** dirty data -- every issue below is recorded as a row in an issue table while the underlying source records remain intact in staging.
 
