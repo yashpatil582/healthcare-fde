@@ -261,7 +261,7 @@ Full rationale is in [`reports/AI_READINESS_REVIEW.md`](reports/AI_READINESS_REV
 | `Dockerfile`, `docker-compose.yml`, `requirements.txt`, `.dockerignore` | Containerization (this step) |
 | `ROOT_CAUSE_ANALYSIS.md` | Symptoms → root causes, with measured evidence |
 | `SCALABILITY_REVIEW.md` | Scaling to ~500M records |
-| `CLIENT_UPDATE.md` | Client-facing summary |
+| `docs/internal/CLIENT_UPDATE.md` | Client-facing summary |
 | `reports/AI_READINESS_REVIEW.md` | AI/RAG design rationale (committed) |
 | `reports/DATA_QUALITY_REPORT.md` | DQ reconciliation report (generated each run) |
 
